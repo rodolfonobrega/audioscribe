@@ -1,5 +1,7 @@
 # AudioScribe 🎙️
 
+![AudioScribe live dictation workflow](docs/img/workflow.gif)
+
 ## Runtime truth and local validation
 
 The Electron app uses the Python engine as the single source of truth. It does not mark a provider or model as ready from a URL alone: model discovery and engine checks are performed through the IPC server, and the recording action can run an explicit live provider test. Ollama models are currently supported for chat/post-processing discovery only; Ollama is not treated as a speech-to-text provider unless a dedicated local speech adapter is added.

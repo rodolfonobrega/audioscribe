@@ -1,10 +1,10 @@
 # Dependencies required by the headless Python engine.
-litellm>=1.51.0
-openai>=1.0.0
-sounddevice>=0.4.6
-numpy>=1.24.0
-pyyaml>=6.0.1
-soundfile>=0.12.1
-python-dotenv>=1.0.0
-pytest>=7.4.0
-pytest-asyncio>=0.21.0
+litellm>=1.114.2
+openai>=3.74.1
+sounddevice>=0.5.6
+numpy>=2.2.6
+pyyaml>=6.0.5
+soundfile>=0.14.0
+python-dotenv>=1.2.4
+pytest>=9.2.0
+pytest-asyncio>=1.5.0

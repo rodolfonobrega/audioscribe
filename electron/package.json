@@ -21,13 +21,13 @@
   ],
   "author": "AudioScribe Team",
   "dependencies": {
-    "electron-updater": "^6.3.0",
+    "electron-updater": "^6.8.11",
     "uiohook-napi": "^1.5.5"
   },
   "devDependencies": {
-    "electron": "^33.0.0",
-    "electron-builder": "^25.0.0",
-    "playwright": "^1.54.2"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright": "^1.66.1"
   },
   "build": {
     "appId": "com.audioscribe.desktop",

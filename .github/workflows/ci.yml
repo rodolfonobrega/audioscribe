@@ -20,7 +20,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         # macos-latest repeatedly failed to acquire a hosted runner. Keep ARM64 coverage on Sequoia.
         os: [windows-latest, macos-15, ubuntu-latest]
@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
@@ -55,7 +57,7 @@ jobs:
         run: python -m pytest tests -q -p no:cacheprovider
       - name: Install Electron dependencies deterministically
         working-directory: electron
-        run: npm ci
+        run: npm ci --prefer-offline --no-fund
       - name: Validate Electron entrypoints
         run: |
           node --check electron/main.js

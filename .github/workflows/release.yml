@@ -38,11 +38,15 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: electron/package-lock.json
 
       - name: Setup Python 3.12
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-docker.txt
 
       - name: Install System PortAudio library
         shell: bash
@@ -68,7 +72,7 @@ jobs:
       - name: Install dependencies
         run: |
           cd electron
-          npm install
+          npm ci --prefer-offline --no-fund
 
       - name: Build Electron Desktop App
         run: |

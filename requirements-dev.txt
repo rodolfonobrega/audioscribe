@@ -20,7 +20,7 @@ pylint>=4.1.5
 bandit>=1.9.4
 
 # Type Stubs
-types-PyYAML>=6.0.12.20261220
+types-PyYAML>=6.0.12.20261226
 types-setuptools>=84.2.0.20261204
 
 # Pre-commit hooks
